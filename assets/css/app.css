@@ -192,3 +192,31 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .dark a:focus-visible {
   outline-color: var(--color-pine);
 }
+
+/* Additional polish: reduced motion, better forms, empty states */
+@media (prefers-reduced-motion: reduce) {
+  .page-enter, .toast, .dish-card, .tap {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+input, select, textarea {
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--color-pine);
+  box-shadow: 0 0 0 3px rgba(26, 127, 90, 0.15);
+}
+
+.empty-state {
+  border: 2px dashed var(--border-line);
+  background: var(--bg-card);
+}
+
+/* Better mobile touch targets */
+@media (max-width: 767px) {
+  .tap, button, a[role="button"] {
+    min-height: 44px;
+  }
+}

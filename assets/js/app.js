@@ -267,24 +267,11 @@ document.addEventListener('DOMContentLoaded', function() {
 document.addEventListener('submit', function(e) {
   const form = e.target;
   if (form.tagName !== 'FORM') return;
-  const btn = form.querySelector('button[type="submit"], input[type="submit"]');
-  if (btn && !btn.classList.contains('btn-loading')) {
-    btn.classList.add('btn-loading');
-    btn.disabled = true;
-  }
-});
-
-// Image error fallback - autonomous improvement
-document.addEventListener('error', function(e) {
-  if (e.target.tagName === 'IMG') {
-    e.target.style.display = 'none';
-    const parent = e.target.parentElement;
-    if (parent && !parent.querySelector('.img-fallback')) {
-      const fallback = document.createElement('div');
-      fallback.className = 'img-fallback flex items-center justify-center bg-paper text-muted text-xs font-medium rounded';
-      fallback.textContent = '\ud83c\udf7d\ufe0f';
-      fallback.style.minHeight = '8rem';
-      parent.appendChild(fallback);
+  const btns = form.querySelectorAll('button[type="submit"], input[type="submit"]');
+  btns.forEach(btn => {
+    if (!btn.classList.contains('btn-loading')) {
+      btn.classList.add('btn-loading');
+      btn.disabled = true;
     }
-  }
-}, true);
+  });
+});
