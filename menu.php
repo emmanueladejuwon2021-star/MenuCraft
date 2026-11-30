@@ -110,7 +110,7 @@ require_once __DIR__ . '/includes/header.php';
 
   <!-- Dishes Grid -->
   <?php if (empty($visibleItems)): ?>
-    <div class="rounded-3xl border border-dashed border-line bg-card p-12 text-center shadow-soft">
+    <div class="rounded-3xl border border-dashed border-line bg-card p-12 text-center shadow-soft empty-state">
       <span class="text-4xl block mb-3">🔍</span>
       <h3 class="text-lg font-bold text-ink">No dishes match your filter</h3>
       <p class="mt-1 text-sm text-muted">Try resetting your search, category selection, or dietary tag filters.</p>
@@ -133,7 +133,7 @@ require_once __DIR__ . '/includes/header.php';
             <?php endif; ?>
 
             <?php if (!$isAvailable): ?>
-              <div class="absolute inset-0 flex items-center justify-center bg-black/50 backdrop-blur-xs">
+              <div class="absolute inset-0 flex items-center justify-center sold-out-overlay">
                 <span class="rounded-full bg-red-600 px-3.5 py-1 text-xs font-extrabold text-white uppercase tracking-wider shadow">Sold Out</span>
               </div>
             <?php endif; ?>
