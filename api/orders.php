@@ -85,9 +85,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     exit;
 }
 
-// GET /api/orders
+// GET /api/orders - limited to recent 200 for performance
 $tickets = $_GET['tickets'] ?? get_tickets();
-$allOrders = $db->query("SELECT * FROM orders ORDER BY id DESC")->fetchAll();
+$allOrders = $db->query("SELECT * FROM orders ORDER BY id DESC LIMIT 200")->fetchAll();
 
 $formatted = array_map(function($r) {
     return [
