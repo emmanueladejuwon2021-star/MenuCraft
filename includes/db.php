@@ -17,8 +17,6 @@ function getDb(): PDO {
         }
     }
 
-    $isNew = !file_exists($dbFile);
-
     try {
         $pdo = new PDO('sqlite:' . $dbFile, null, null, [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
@@ -168,6 +166,7 @@ function seedInitialMenu(PDO $db): void {
     $dishes = [
         [$catMap['Small Chops'], 'Beef Suya', 'Spiced grilled beef with onion, tomato, and extra yaji.', 2500, 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80', 1, 'Spicy', 15],
         [$catMap['Small Chops'], 'Puff Puff', 'Soft fried dough balls, lightly sweet and warm.', 800, 'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80', 1, 'Vegetarian', 10],
+        [$catMap['Small Chops'], 'Asun', 'Spicy roasted goat with peppers, onions, and spices.', 3200, 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80', 1, 'Spicy', 20],
         [$catMap['Soups & Swallow'], 'Egusi Soup', 'Melon seed soup with assorted meat and spinach.', 3500, 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80', 1, '', 25],
         [$catMap['Rice & Mains'], 'Jollof Rice', 'Party-style tomato rice with chicken.', 2800, 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80', 1, 'Spicy', 20],
         [$catMap['Drinks'], 'Chapman', 'Refreshing Nigerian cocktail with cucumber and bitters.', 1200, 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=800&q=80', 1, '', 5],
