@@ -1,4 +1,4 @@
-/* MenuCraft Theme Variables & Component Styles */
+/* MenuCraft Theme Variables & Component Styles - Polished */
 
 :root {
   --color-pine: #1a7f5a;
@@ -14,6 +14,8 @@
   --color-invert: #ffffff;
   --shadow-soft: 0 4px 14px rgba(0,0,0,0.06);
   --shadow-card: 0 8px 28px rgba(0,0,0,0.08);
+  --danger: #dc2626;
+  --danger-light: #fef2f2;
 }
 
 .dark {
@@ -30,6 +32,8 @@
   --color-invert: #1c1917;
   --shadow-soft: 0 4px 14px rgba(0,0,0,0.3);
   --shadow-card: 0 8px 28px rgba(0,0,0,0.4);
+  --danger: #f87171;
+  --danger-light: #3f1d1d;
 }
 
 html { scroll-behavior: smooth; }
@@ -103,7 +107,7 @@ html { scroll-behavior: smooth; }
   transition: opacity 0.2s, transform 0.2s;
 }
 .toast.ok { border-left: 4px solid var(--color-pine); }
-.toast.error { border-left: 4px solid #dc2626; }
+.toast.error { border-left: 4px solid var(--danger); }
 @keyframes toastIn {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: none; }
@@ -127,18 +131,13 @@ html { scroll-behavior: smooth; }
 .line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 
 /* Focus styles for accessibility */
-button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
   outline: 2px solid var(--color-pine);
   outline-offset: 2px;
 }
 
-/* Fix missing danger color */
-.text-danger {
-  color: #dc2626;
-}
-.dark .text-danger {
-  color: #f87171;
-}
+.text-danger { color: var(--danger); }
+.dark .text-danger { color: var(--danger); }
 
 /* Mobile toast positioning to avoid bottom nav */
 @media (max-width: 767px) {
@@ -148,23 +147,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     left: 1rem;
     max-width: none;
   }
-}
-
-/* Additional UI polish for better mobile and accessibility */
-@media (max-width: 767px) {
-  .dish-card {
-    margin-bottom: 0.5rem;
+  body {
+    padding-bottom: 5rem;
   }
 }
 
-/* Ensure high contrast for sold out */
-.sold-out-overlay {
-  background: rgba(0,0,0,0.6);
-}
-
-/* Enhanced UI polish */
+/* Dish card polish */
 .dish-card {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s;
 }
 .dish-card:hover {
   transform: translateY(-2px);
@@ -176,19 +166,28 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   color: white;
   transition: background 0.15s;
 }
-.btn-primary:hover {
-  background: var(--color-pine-hover);
+.btn-primary:hover { background: var(--color-pine-hover); }
+
+/* Sold-out overlay polish */
+.sold-out-overlay {
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(2px);
 }
 
-/* Better mobile bottom nav spacing */
-@media (max-width: 767px) {
-  body {
-    padding-bottom: 4.5rem;
-  }
+/* Improved stock switch */
+.stock-dot {
+  transition: all 0.2s ease;
 }
 
-/* Improved focus for dark mode */
-.dark button:focus-visible,
-.dark a:focus-visible {
-  outline-color: var(--color-pine);
+/* Better empty states */
+.empty-state {
+  border-style: dashed;
+}
+
+/* High contrast for dark mode links */
+.dark a { color: inherit; }
+
+/* Smooth transitions for theme */
+html, body, .bg-card, .bg-paper, .bg-canvas {
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
