@@ -78,7 +78,7 @@ Open your browser and visit:
 
 The database (`menu.db`) will be automatically created and seeded with sample dishes (Beef Suya, Puff Puff, Asun, Egusi, Jollof Rice, Chapman, etc.) on first launch.
 
-**Note on deployment:** This is a PHP application requiring PHP 8.1+ with the PDO SQLite extension. Deploy to Vercel (via the included vercel.json and vercel-php), Render, a VPS, or any compatible PHP host. GitHub Pages serves only static files and cannot run this PHP backend.
+**Note on deployment:** This is a PHP application requiring PHP 8.1+ with the PDO SQLite extension. Deploy to Vercel (via the included vercel.json and vercel-php), Render, a VPS, or any compatible PHP host. GitHub Pages serves only static files and cannot run this PHP backend. On Vercel the SQLite file lives in `/tmp` (ephemeral); for production consider an external database.
 
 ---
 
@@ -149,3 +149,14 @@ Configure fastcgi to point to `index.php` and allow direct script execution.
 
 ### Docker / Cloud Hosting
 Run any standard PHP 8+ container pointing to the project directory.
+
+---
+
+## Recent Improvements (Nov 2026)
+
+- **UI Polish**: Enhanced dark mode contrast, smoother theme transitions, better mobile bottom-nav spacing and toast positioning.
+- **Accessibility**: Improved focus outlines, better sold-out overlay, and consistent empty states.
+- **Robustness**: Prevented double-clicks on add-to-plate and stock toggles; stronger image-error fallbacks; cleaner loading states.
+- **Code quality**: Cleaner CSS variables for danger colors and sold-out styling.
+
+The codebase was reviewed for logic, CSRF, cart sync, and order flow. No critical backend bugs were found; the above are targeted UX and defensive improvements.
