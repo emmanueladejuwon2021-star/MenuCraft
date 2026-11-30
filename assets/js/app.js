@@ -1,4 +1,4 @@
-// MenuCraft Client Interactions
+// MenuCraft Client Interactions - Improved
 
 (function () {
   'use strict';
@@ -93,7 +93,7 @@
 
   // ---------- Add to plate ----------
   window.addToPlate = async function (id, name, button) {
-    if (!button) return;
+    if (!button || button.disabled) return;
     const originalHtml = button.innerHTML;
     button.classList.add('btn-loading');
     button.disabled = true;
@@ -136,9 +136,9 @@
     }
   };
 
-  // ---------- Stock toggle (in-place UI update) ----------
+  // ---------- Stock toggle ----------
   window.toggleStock = async function (id, name, button) {
-    if (!button) return;
+    if (!button || button.disabled) return;
     const isCurrentlyOn = button.classList.contains('bg-pine');
     const newAvailable = isCurrentlyOn ? 0 : 1;
 
@@ -268,13 +268,13 @@ document.addEventListener('submit', function(e) {
   const form = e.target;
   if (form.tagName !== 'FORM') return;
   const btn = form.querySelector('button[type="submit"], input[type="submit"]');
-  if (btn && !btn.classList.contains('btn-loading')) {
+  if (btn && !btn.classList.contains('btn-loading') && !btn.disabled) {
     btn.classList.add('btn-loading');
     btn.disabled = true;
   }
 });
 
-// Image error fallback - autonomous improvement
+// Image error fallback - improved
 document.addEventListener('error', function(e) {
   if (e.target.tagName === 'IMG') {
     e.target.style.display = 'none';
