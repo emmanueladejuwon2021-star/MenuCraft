@@ -178,4 +178,11 @@ require_once __DIR__ . '/includes/header.php';
   <?php endif; ?>
 </section>
 
+<?php if ($filter === 'open'): ?>
+<script>
+  // Auto-refresh the open kitchen queue every 20 seconds for live updates
+  setTimeout(function() { window.location.reload(); }, 20000);
+</script>
+<?php endif; ?>
+
 <?php require_once __DIR__ . '/includes/footer.php'; ?>
