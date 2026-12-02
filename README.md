@@ -152,11 +152,11 @@ Run any standard PHP 8+ container pointing to the project directory.
 
 ---
 
-## Recent Improvements (Nov 2026)
+## Recent Improvements (Dec 2026)
 
-- **UI Polish**: Enhanced dark mode contrast, smoother theme transitions, better mobile bottom-nav spacing and toast positioning.
-- **Accessibility**: Improved focus outlines, better sold-out overlay, and consistent empty states.
-- **Robustness**: Prevented double-clicks on add-to-plate and stock toggles; stronger image-error fallbacks; cleaner loading states.
-- **Code quality**: Cleaner CSS variables for danger colors and sold-out styling.
+- **UI Polish**: Enhanced animations, better focus rings, improved toast accessibility (aria-live), stronger image fallbacks, and refined mobile spacing.
+- **Accessibility**: Better ARIA attributes on toasts and interactive elements; improved contrast and focus visibility.
+- **Robustness**: Smoother loading states, stronger form double-submit prevention, and refined error handling in client interactions.
+- **Code quality**: Cleaner CSS variables, better transitions, and defensive JS patterns.
 
-The codebase was reviewed for logic, CSRF, cart sync, and order flow. No critical backend bugs were found; the above are targeted UX and defensive improvements.
+The codebase continues to prioritize secure order flow, CSRF protection, and a delightful guest/kitchen experience.

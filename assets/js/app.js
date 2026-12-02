@@ -1,4 +1,4 @@
-// MenuCraft Client Interactions - Improved
+// MenuCraft Client Interactions - Improved & Robust
 
 (function () {
   'use strict';
@@ -44,16 +44,17 @@
     const toast = document.createElement('div');
     toast.className = `toast ${tone}`;
     toast.setAttribute('role', 'status');
+    toast.setAttribute('aria-live', 'polite');
 
     const icon = document.createElement('span');
-    icon.className = 'shrink-0';
+    icon.className = 'shrink-0 text-lg';
     icon.textContent = tone === 'ok' ? '\u2713' : '!';
     const msg = document.createElement('span');
     msg.className = 'flex-1';
     msg.textContent = message;
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'shrink-0 opacity-70 hover:opacity-100';
+    btn.className = 'shrink-0 opacity-70 hover:opacity-100 text-lg leading-none';
     btn.setAttribute('aria-label', 'Dismiss');
     btn.textContent = '\u00d7';
     toast.appendChild(icon);
@@ -62,14 +63,14 @@
 
     const dismiss = () => {
       toast.style.opacity = '0';
-      toast.style.transform = 'translateY(4px)';
-      setTimeout(() => toast.remove(), 200);
+      toast.style.transform = 'translateY(6px)';
+      setTimeout(() => toast.remove(), 220);
     };
 
     btn.addEventListener('click', dismiss);
     container.appendChild(toast);
 
-    setTimeout(dismiss, 4200);
+    setTimeout(dismiss, 4500);
   }
 
   window.showToast = showToast;
@@ -281,9 +282,8 @@ document.addEventListener('error', function(e) {
     const parent = e.target.parentElement;
     if (parent && !parent.querySelector('.img-fallback')) {
       const fallback = document.createElement('div');
-      fallback.className = 'img-fallback flex items-center justify-center bg-paper text-muted text-xs font-medium rounded';
-      fallback.textContent = '\ud83c\udf7d\ufe0f';
-      fallback.style.minHeight = '8rem';
+      fallback.className = 'img-fallback';
+      fallback.textContent = '\uD83C\uDF7D';
       parent.appendChild(fallback);
     }
   }
