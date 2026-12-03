@@ -160,3 +160,13 @@ Run any standard PHP 8+ container pointing to the project directory.
 - **Code quality**: Cleaner CSS variables for danger colors and sold-out styling.
 
 The codebase was reviewed for logic, CSRF, cart sync, and order flow. No critical backend bugs were found; the above are targeted UX and defensive improvements.
+
+## Recent Improvements (Dec 2026)
+
+- **UI Accessibility & Motion**: Added prefers-reduced-motion support, larger touch targets on mobile (min 44px), improved focus outlines, and print styles.
+- **Security**: Added standard security headers (X-Content-Type-Options, X-Frame-Options, Referrer-Policy) via .htaccess.
+- **Robustness**: Client-side rate limiting on rapid add-to-plate clicks to prevent duplicate requests.
+- **Dark Mode & Polish**: Enhanced CSS variables and transitions for smoother theme switching; better empty-state and skeleton utilities available.
+- **Mobile UX**: Adjusted sticky filter positioning and toast placement to avoid bottom navigation overlap.
+
+The application continues to enforce CSRF protection, server-side price calculation, and role-based access for kitchen tools.

@@ -93,6 +93,8 @@
 
   // ---------- Add to plate ----------
   window.addToPlate = async function (id, name, button) {
+    if (window._addingToPlate) return;
+    window._addingToPlate = true;
     if (!button || button.disabled) return;
     const originalHtml = button.innerHTML;
     button.classList.add('btn-loading');
@@ -133,6 +135,8 @@
       showToast('Network error. Please try again.', 'error');
       button.classList.remove('btn-loading');
       button.disabled = false;
+    } finally {
+      window._addingToPlate = false;
     }
   };
 
@@ -168,35 +172,15 @@
         // Update UI in place
         const dot = button.querySelector('.stock-dot');
         const label = document.getElementById(`stock-label-${id}`);
-        if (newAvailable) {
-          button.classList.add('border-pine', 'bg-pine');
-          button.classList.remove('border-line', 'bg-card');
-          if (dot) {
-            dot.classList.add('ml-auto', 'bg-white', 'text-pine');
-            dot.classList.remove('ml-0', 'bg-ink', 'text-canvas');
-            dot.textContent = 'ON';
-          }
-          if (label) {
-            label.className = 'text-xs font-bold mt-0.5 text-pine';
-            label.textContent = '\u25cf In stock';
-          }
-          button.setAttribute('aria-pressed', 'true');
-          button.setAttribute('aria-label', `Mark ${name} sold out`);
-        } else {
-          button.classList.remove('border-pine', 'bg-pine');
-          button.classList.add('border-line', 'bg-card');
-          if (dot) {
-            dot.classList.remove('ml-auto', 'bg-white', 'text-pine');
-            dot.classList.add('ml-0', 'bg-ink', 'text-canvas');
-            dot.textContent = 'OFF';
-          }
-          if (label) {
-            label.className = 'text-xs font-bold mt-0.5 text-danger';
-            label.textContent = '\u25cb Sold out';
-          }
-          button.setAttribute('aria-pressed', 'false');
-          button.setAttribute('aria-label', `Put ${name} back in stock`);
+        if (dot) {
+          dot.classList.toggle('bg-pine', newAvailable);
+          dot.classList.toggle('bg-danger', !newAvailable);
         }
+        if (label) {
+          label.textContent = newAvailable ? 'In stock' : 'Sold out';
+        }
+        button.classList.toggle('bg-pine', newAvailable);
+        button.classList.toggle('bg-danger', !newAvailable);
       } else {
         showToast(data.message || 'Could not update stock.', 'error');
       }
@@ -208,7 +192,7 @@
     }
   };
 
-  // ---------- Copy text ----------
+  // ---------- Copy to clipboard ----------
   window.copyText = async function (text, message) {
     try {
       await navigator.clipboard.writeText(text);

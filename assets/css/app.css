@@ -191,3 +191,66 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 html, body, .bg-card, .bg-paper, .bg-canvas {
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
+
+/* Additional UI improvements for MenuCraft */
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Better touch targets on mobile */
+@media (max-width: 767px) {
+  button, a, input[type="submit"], .tap {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .tap:active { transform: scale(0.96); }
+}
+
+/* Prevent long text overflow */
+.truncate-smart {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+/* Improved sticky filter bar on mobile */
+@media (max-width: 767px) {
+  .sticky {
+    top: 3.75rem !important;
+  }
+}
+
+/* Better form focus and invalid states */
+input:invalid, select:invalid, textarea:invalid {
+  border-color: var(--danger);
+}
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--color-pine);
+  outline-offset: 1px;
+}
+
+/* Loading skeleton utility */
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-paper) 25%, var(--border-line) 50%, var(--bg-paper) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+  border-radius: 0.5rem;
+}
+@keyframes skeleton-loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Print styles */
+@media print {
+  .no-print, nav, header, #toast-container, .bottom-nav { display: none !important; }
+  body { background: white; color: black; }
+}
