@@ -206,11 +206,14 @@ html, body, .bg-card, .bg-paper, .bg-canvas {
 
 /* Better touch targets on mobile */
 @media (max-width: 767px) {
-  button, a, input[type="submit"], .tap {
+  button, a, input[type="submit"], .tap, .bottom-nav a {
     min-height: 44px;
     min-width: 44px;
   }
   .tap:active { transform: scale(0.96); }
+  .bottom-nav a {
+    padding: 0.5rem;
+  }
 }
 
 /* Prevent long text overflow */
