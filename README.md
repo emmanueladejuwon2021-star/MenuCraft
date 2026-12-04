@@ -170,3 +170,11 @@ The codebase was reviewed for logic, CSRF, cart sync, and order flow. No critica
 - **Mobile UX**: Adjusted sticky filter positioning and toast placement to avoid bottom navigation overlap.
 
 The application continues to enforce CSRF protection, server-side price calculation, and role-based access for kitchen tools.
+
+## Recent Improvements (Dec 2026 - continued)
+
+- **Mobile Navigation**: Added consistent `bottom-nav` class and improved touch target sizing and padding for the mobile bottom bar.
+- **Image Fallbacks**: Enhanced client-side image error handling to preserve original dimensions more accurately and avoid layout shifts.
+- **General Polish**: Strengthened accessibility on interactive elements and ensured print styles correctly hide navigation.
+
+No critical backend or logic bugs were identified in the current review; the focus remains on UX robustness, accessibility, and defensive coding.
