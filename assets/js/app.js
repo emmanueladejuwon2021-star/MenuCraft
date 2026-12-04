@@ -258,7 +258,7 @@ document.addEventListener('submit', function(e) {
   }
 });
 
-// Image error fallback - improved
+// Image error fallback - improved with better cleanup
 document.addEventListener('error', function(e) {
   if (e.target.tagName === 'IMG') {
     e.target.style.display = 'none';
@@ -267,7 +267,8 @@ document.addEventListener('error', function(e) {
       const fallback = document.createElement('div');
       fallback.className = 'img-fallback flex items-center justify-center bg-paper text-muted text-xs font-medium rounded';
       fallback.textContent = '\ud83c\udf7d\ufe0f';
-      fallback.style.minHeight = '8rem';
+      fallback.style.minHeight = e.target.offsetHeight ? e.target.offsetHeight + 'px' : '8rem';
+      fallback.style.width = e.target.offsetWidth ? e.target.offsetWidth + 'px' : '100%';
       parent.appendChild(fallback);
     }
   }
