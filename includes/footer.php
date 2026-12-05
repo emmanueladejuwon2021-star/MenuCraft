@@ -1,7 +1,7 @@
   </main>
 
   <!-- Mobile Bottom Sticky Navigation Bar -->
-  <nav class="bottom-nav sticky bottom-0 z-40 border-t border-line bg-card/95 py-2 backdrop-blur-lg md:hidden">
+  <nav class="bottom-nav fixed bottom-0 left-0 right-0 z-40 border-t border-line bg-card/95 py-2 backdrop-blur-lg md:hidden" style="padding-bottom: env(safe-area-inset-bottom, 0.5rem);">
     <div class="mx-auto flex max-w-md items-center justify-around px-2">
 
       <a href="index.php" class="flex flex-col items-center gap-1 text-center transition-colors <?= $currentPage === 'index.php' ? 'text-pine' : 'text-muted' ?>">
