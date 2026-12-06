@@ -172,18 +172,29 @@
       if (res.ok && data.ok) {
         showToast(data.message || (newAvailable ? `${name} marked in stock` : `${name} marked sold out`), 'ok');
 
-        // Update UI in place
+        // Update UI in place — keep track and dot in sync with the server state
         const dot = button.querySelector('.stock-dot');
         const label = document.getElementById(`stock-label-${id}`);
         if (dot) {
-          dot.classList.toggle('bg-pine', newAvailable);
-          dot.classList.toggle('bg-danger', !newAvailable);
+          dot.classList.toggle('bg-white', newAvailable);
+          dot.classList.toggle('text-pine', newAvailable);
+          dot.classList.toggle('bg-ink', !newAvailable);
+          dot.classList.toggle('text-canvas', !newAvailable);
+          dot.classList.toggle('ml-auto', newAvailable);
+          dot.classList.toggle('ml-0', !newAvailable);
+          dot.textContent = newAvailable ? 'ON' : 'OFF';
         }
         if (label) {
-          label.textContent = newAvailable ? 'In stock' : 'Sold out';
+          label.textContent = newAvailable ? '● In stock' : '○ Sold out';
+          label.classList.toggle('text-pine', newAvailable);
+          label.classList.toggle('text-danger', !newAvailable);
         }
+        // Track color: on = pine, off = card (matches initial markup)
         button.classList.toggle('bg-pine', newAvailable);
-        button.classList.toggle('bg-danger', !newAvailable);
+        button.classList.toggle('border-pine', newAvailable);
+        button.classList.toggle('bg-card', !newAvailable);
+        button.classList.toggle('border-line', !newAvailable);
+        button.setAttribute('aria-pressed', newAvailable ? 'true' : 'false');
       } else {
         showToast(data.message || 'Could not update stock.', 'error');
       }
