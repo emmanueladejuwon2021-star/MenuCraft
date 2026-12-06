@@ -177,6 +177,8 @@ The application continues to enforce CSRF protection, server-side price calculat
 - **Favicon & Theme**: Added lightweight SVG favicon and dual theme-color meta tags for better browser UI and PWA feel.
 - **Toast & Spacing**: Adjusted toast and main content bottom padding to prevent overlap with the fixed bottom nav.
 - **JS Robustness**: Strengthened add-to-plate guard against early returns leaving the lock set.
+- **Stock Switch Fix**: Corrected AJAX stock-toggle visual state so the track, dot, and label stay in sync after updates (previously the off-state color drifted).
+- **PWA Manifest**: Added a simple web app manifest for better “Add to Home Screen” support on mobile.
 - **General Polish**: Continued focus on mobile UX, accessibility, and defensive coding.
 
 No critical backend or logic bugs were identified in the current review; the focus remains on UX robustness, accessibility, and defensive coding.
