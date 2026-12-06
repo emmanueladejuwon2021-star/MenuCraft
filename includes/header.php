@@ -21,6 +21,7 @@ $currentUser = get_current_user_session();
   <title><?= htmlspecialchars($settings['restaurant_name']) ?> — Digital Menu & Ordering</title>
   <meta name="description" content="Order from <?= htmlspecialchars($settings['restaurant_name']) ?> live digital menu. Fresh dishes, real-time stock, table QR ordering. No app needed.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>">
+  <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#1a7f5a" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#121410" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="<?= htmlspecialchars($settings['restaurant_name']) ?> — Live Digital Menu">
