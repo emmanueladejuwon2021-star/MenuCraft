@@ -195,6 +195,7 @@
         button.classList.toggle('bg-card', !newAvailable);
         button.classList.toggle('border-line', !newAvailable);
         button.setAttribute('aria-pressed', newAvailable ? 'true' : 'false');
+        button.setAttribute('aria-label', newAvailable ? `Mark ${name} sold out` : `Put ${name} back in stock`);
       } else {
         showToast(data.message || 'Could not update stock.', 'error');
       }
@@ -246,20 +247,14 @@
 
   // ---------- Init ----------
   document.addEventListener('DOMContentLoaded', initTheme);
-
   if (document.readyState !== 'loading') {
     initTheme();
   }
 
+
   window.initTheme = initTheme;
 })();
 
-// Additional robustness
-document.addEventListener('DOMContentLoaded', function() {
-  if (typeof window.initTheme === 'function') {
-    window.initTheme();
-  }
-});
 
 // Auto-disable submit buttons on form submit to prevent double posts
 document.addEventListener('submit', function(e) {

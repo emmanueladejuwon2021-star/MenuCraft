@@ -182,3 +182,12 @@ The application continues to enforce CSRF protection, server-side price calculat
 - **General Polish**: Continued focus on mobile UX, accessibility, and defensive coding.
 
 No critical backend or logic bugs were identified in the current review; the focus remains on UX robustness, accessibility, and defensive coding.
+
+## Recent Improvements (Dec 2026 - UI & A11y fixes)
+
+- **Stock Toggle Accessibility**: After toggling a dish in/out of stock, the button’s `aria-label` is now updated dynamically so screen readers always announce the correct next action.
+- **Theme Initialization**: Removed redundant theme init calls for cleaner startup and slightly faster first paint.
+- **CSS Polish**: Added smoother transitions on stock switch dots and better focus outlines; refined empty-state borders.
+- **General Robustness**: Continued defensive coding on client-side interactions while keeping the existing CSRF, server-side pricing, and role checks intact.
+
+No critical backend or order-flow bugs were present. These changes improve accessibility, reduce minor code noise, and add small visual polish.
