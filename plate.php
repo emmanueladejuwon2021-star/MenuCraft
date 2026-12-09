@@ -81,7 +81,7 @@ require_once __DIR__ . '/includes/header.php';
       <span class="text-xs font-bold uppercase tracking-wider text-pine">🍽 Your Current Order</span>
       <h1 class="mt-1 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">Your Plate</h1>
     </div>
-    <p class="text-xs font-bold text-muted bg-paper px-3 py-1.5 rounded-full border border-line self-start sm:self-auto">
+    <p class="text-xs font-bold text-muted bg-paper px-3 py-1.5 rounded-full border border-line self-start sm:self-auto" data-plate-portions>
       <?= $portions ?> <?= $portions === 1 ? 'portion' : 'portions' ?>
     </p>
   </div>
@@ -123,28 +123,19 @@ require_once __DIR__ . '/includes/header.php';
                   <p class="shrink-0 font-extrabold text-pine text-base"><?= money($settings['currency_symbol'], $lineTotal) ?></p>
                 </div>
 
-                <div class="flex items-center justify-between gap-3 pt-2 border-t border-line/50">
+                <div class="flex items-center justify-between gap-3 pt-2 border-t border-line/50" data-ajax-plate>
                   <!-- Quantity adjuster -->
-                  <form method="POST" action="plate.php" class="inline-flex items-center rounded-full border border-line bg-paper p-0.5">
-                    <?= csrf_field() ?>
-                    <input type="hidden" name="action" value="update" />
-                    <input type="hidden" name="id" value="<?= (int)$row['id'] ?>" />
-
-                    <button type="submit" name="qty" value="<?= (int)$row['qty'] - 1 ?>" class="tap flex h-8 w-8 items-center justify-center rounded-full font-bold text-ink hover:bg-line" aria-label="Decrease quantity">−</button>
+                  <div class="inline-flex items-center rounded-full border border-line bg-paper p-0.5">
+                    <button type="button" onclick="updatePlateQty(<?= (int)$row['id'] ?>, <?= (int)$row['qty'] - 1 ?>, this)" class="tap flex h-8 w-8 items-center justify-center rounded-full font-bold text-ink hover:bg-line" aria-label="Decrease quantity">−</button>
                     <span class="w-8 text-center text-xs font-bold text-ink"><?= (int)$row['qty'] ?></span>
-                    <button type="submit" name="qty" value="<?= (int)$row['qty'] + 1 ?>" <?= $atMax ? 'disabled' : '' ?> class="tap flex h-8 w-8 items-center justify-center rounded-full font-bold text-ink hover:bg-line disabled:opacity-30" aria-label="Increase quantity">+</button>
-                  </form>
+                    <button type="button" onclick="updatePlateQty(<?= (int)$row['id'] ?>, <?= (int)$row['qty'] + 1 ?>, this)" <?= $atMax ? 'disabled' : '' ?> class="tap flex h-8 w-8 items-center justify-center rounded-full font-bold text-ink hover:bg-line disabled:opacity-30" aria-label="Increase quantity">+</button>
+                  </div>
 
                   <!-- Remove item button -->
-                  <form method="POST" action="plate.php">
-                    <?= csrf_field() ?>
-                    <input type="hidden" name="action" value="remove" />
-                    <input type="hidden" name="id" value="<?= (int)$row['id'] ?>" />
-                    <button type="submit" class="tap flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40">
-                      <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
-                      <span>Remove</span>
-                    </button>
-                  </form>
+                  <button type="button" onclick="removeFromPlate(<?= (int)$row['id'] ?>, this)" class="tap flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40">
+                    <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                    <span>Remove</span>
+                  </button>
                 </div>
 
                 <?php if ($atMax): ?>
@@ -180,7 +171,7 @@ require_once __DIR__ . '/includes/header.php';
 
           <div class="pt-3 border-t border-line flex items-center justify-between">
             <span class="font-bold text-ink">Estimated Total</span>
-            <span class="text-2xl font-extrabold text-pine"><?= money($settings['currency_symbol'], $total) ?></span>
+            <span class="text-2xl font-extrabold text-pine" data-plate-total data-symbol="<?= htmlspecialchars($settings['currency_symbol']) ?>"><?= money($settings['currency_symbol'], $total) ?></span>
           </div>
 
           <div class="space-y-2 pt-2">
@@ -206,8 +197,8 @@ require_once __DIR__ . '/includes/header.php';
     <div class="fixed inset-x-3 bottom-16 z-30 rounded-2xl border border-line bg-card/95 p-3 shadow-card backdrop-blur-md md:hidden">
       <div class="flex items-center justify-between gap-3">
         <div>
-          <span class="text-[10px] font-bold text-muted block uppercase tracking-wider"><?= $portions ?> <?= $portions === 1 ? 'Portion' : 'Portions' ?></span>
-          <span class="text-lg font-extrabold text-pine leading-none"><?= money($settings['currency_symbol'], $total) ?></span>
+          <span class="text-[10px] font-bold text-muted block uppercase tracking-wider" data-plate-portions><?= $portions ?> <?= $portions === 1 ? 'Portion' : 'Portions' ?></span>
+          <span class="text-lg font-extrabold text-pine leading-none" data-plate-total data-symbol="<?= htmlspecialchars($settings['currency_symbol']) ?>"><?= money($settings['currency_symbol'], $total) ?></span>
         </div>
         <a href="pay.php" class="tap inline-flex items-center gap-2 rounded-full bg-pine px-5 py-2.5 text-xs font-bold text-white shadow-soft">
           <span>Checkout</span>
