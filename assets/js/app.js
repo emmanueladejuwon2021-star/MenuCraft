@@ -1,4 +1,4 @@
-// MenuCraft Client Interactions - Improved
+// MenuCraft Client Interactions - Improved with AJAX cart updates
 
 (function () {
   'use strict';
@@ -91,6 +91,21 @@
     });
   }
 
+  // Update summary totals on plate page
+  function updatePlateSummary(count, total) {
+    updatePlateBadge(count);
+    const portionEls = document.querySelectorAll('[data-plate-portions]');
+    portionEls.forEach(el => {
+      el.textContent = count + (count === 1 ? ' portion' : ' portions');
+    });
+    const totalEls = document.querySelectorAll('[data-plate-total]');
+    totalEls.forEach(el => {
+      // Keep existing currency symbol by replacing only the number part if possible, or just set text
+      const symbol = el.getAttribute('data-symbol') || '';
+      el.textContent = symbol + total;
+    });
+  }
+
   // ---------- Add to plate ----------
   window.addToPlate = async function (id, name, button) {
     if (window._addingToPlate) return;
@@ -140,6 +155,76 @@
       button.disabled = false;
     } finally {
       window._addingToPlate = false;
+    }
+  };
+
+  // ---------- AJAX Plate quantity / remove ----------
+  window.updatePlateQty = async function (id, qty, button) {
+    if (!button || button.disabled) return;
+    button.disabled = true;
+    button.classList.add('opacity-50');
+
+    const formData = new FormData();
+    formData.append('action', 'update');
+    formData.append('id', id);
+    formData.append('qty', qty);
+    formData.append('csrf_token', getCsrfToken());
+
+    try {
+      const res = await fetch('plate.php', {
+        method: 'POST',
+        headers: {
+          'X-Requested-With': 'XMLHttpRequest',
+          'X-CSRF-TOKEN': getCsrfToken(),
+        },
+        body: formData,
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.ok) {
+        showToast('Quantity updated', 'ok');
+        // Soft reload to refresh line totals and max states accurately
+        setTimeout(() => location.reload(), 300);
+      } else {
+        showToast(data.message || 'Could not update quantity.', 'error');
+      }
+    } catch (err) {
+      showToast('Network error. Please try again.', 'error');
+    } finally {
+      button.disabled = false;
+      button.classList.remove('opacity-50');
+    }
+  };
+
+  window.removeFromPlate = async function (id, button) {
+    if (!button || button.disabled) return;
+    if (!confirm('Remove this dish from your plate?')) return;
+    button.disabled = true;
+
+    const formData = new FormData();
+    formData.append('action', 'remove');
+    formData.append('id', id);
+    formData.append('csrf_token', getCsrfToken());
+
+    try {
+      const res = await fetch('plate.php', {
+        method: 'POST',
+        headers: {
+          'X-Requested-With': 'XMLHttpRequest',
+          'X-CSRF-TOKEN': getCsrfToken(),
+        },
+        body: formData,
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.ok) {
+        showToast('Dish removed', 'ok');
+        setTimeout(() => location.reload(), 300);
+      } else {
+        showToast(data.message || 'Could not remove dish.', 'error');
+      }
+    } catch (err) {
+      showToast('Network error. Please try again.', 'error');
+    } finally {
+      button.disabled = false;
     }
   };
 
@@ -251,15 +336,15 @@
     initTheme();
   }
 
-
   window.initTheme = initTheme;
 })();
-
 
 // Auto-disable submit buttons on form submit to prevent double posts
 document.addEventListener('submit', function(e) {
   const form = e.target;
   if (form.tagName !== 'FORM') return;
+  // Skip if already handled by AJAX plate actions
+  if (form.closest('[data-ajax-plate]')) return;
   const btn = form.querySelector('button[type="submit"], input[type="submit"]');
   if (btn && !btn.classList.contains('btn-loading') && !btn.disabled) {
     btn.classList.add('btn-loading');
