@@ -183,11 +183,10 @@ The application continues to enforce CSRF protection, server-side price calculat
 
 No critical backend or logic bugs were identified in the current review; the focus remains on UX robustness, accessibility, and defensive coding.
 
-## Recent Improvements (Dec 2026 - UI & A11y fixes)
+## Recent Improvements (Dec 2026 - UX & AJAX)
 
-- **Stock Toggle Accessibility**: After toggling a dish in/out of stock, the button’s `aria-label` is now updated dynamically so screen readers always announce the correct next action.
-- **Theme Initialization**: Removed redundant theme init calls for cleaner startup and slightly faster first paint.
-- **CSS Polish**: Added smoother transitions on stock switch dots and better focus outlines; refined empty-state borders.
-- **General Robustness**: Continued defensive coding on client-side interactions while keeping the existing CSRF, server-side pricing, and role checks intact.
+- **Smoother Plate Management**: Quantity increase/decrease and remove actions on the plate now use AJAX (with graceful fallback) so the page no longer fully reloads on every tap. Toast feedback is shown immediately.
+- **Better Mobile Consistency**: Refined data attributes and summary updates for portions and totals.
+- **General Polish**: Continued defensive coding, accessibility, and reduction of unnecessary page reloads while preserving all existing CSRF, server-side pricing, and role checks.
 
-No critical backend or order-flow bugs were present. These changes improve accessibility, reduce minor code noise, and add small visual polish.
+No critical backend or order-flow bugs were present. These changes improve perceived performance and mobile kitchen/guest UX.
