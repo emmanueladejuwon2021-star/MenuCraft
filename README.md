@@ -183,10 +183,10 @@ The application continues to enforce CSRF protection, server-side price calculat
 
 No critical backend or logic bugs were identified in the current review; the focus remains on UX robustness, accessibility, and defensive coding.
 
-## Recent Improvements (Dec 2026 - UX & AJAX)
+## Recent Improvements (Dec 2026 - UX Soft Updates)
 
-- **Smoother Plate Management**: Quantity increase/decrease and remove actions on the plate now use AJAX (with graceful fallback) so the page no longer fully reloads on every tap. Toast feedback is shown immediately.
-- **Better Mobile Consistency**: Refined data attributes and summary updates for portions and totals.
+- **Smoother Plate Interactions**: Quantity changes and removals on the plate now update the UI in-place (quantities, line totals, badges, and max-limit messages) without a full page reload in most cases. Empty plate still cleanly reloads to show the empty state.
+- **Menu Search UX**: Added an explicit Search button on the live menu filter bar for clearer mobile and desktop interaction.
 - **General Polish**: Continued defensive coding, accessibility, and reduction of unnecessary page reloads while preserving all existing CSRF, server-side pricing, and role checks.
 
 No critical backend or order-flow bugs were present. These changes improve perceived performance and mobile kitchen/guest UX.

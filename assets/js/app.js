@@ -182,8 +182,44 @@
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) {
         showToast('Quantity updated', 'ok');
-        // Soft reload to refresh line totals and max states accurately
-        setTimeout(() => location.reload(), 300);
+        // Soft update without full reload for better UX
+        updatePlateSummary(data.count || 0, data.total || 0);
+        // Update the specific item's qty display and line total if possible
+        const itemArticle = button.closest('article');
+        if (itemArticle) {
+          const qtySpan = itemArticle.querySelector('span.w-8');
+          if (qtySpan) qtySpan.textContent = qty;
+          // Update line total roughly (server is source of truth, but for instant feedback)
+          const priceText = itemArticle.querySelector('p.text-xs.text-muted');
+          if (priceText) {
+            const priceMatch = priceText.textContent.match(/[\d,.]+/);
+            if (priceMatch) {
+              const unitPrice = parseFloat(priceMatch[0].replace(/,/g, ''));
+              const lineTotalEl = itemArticle.querySelector('p.font-extrabold.text-pine');
+              if (lineTotalEl && !isNaN(unitPrice)) {
+                const symbol = document.querySelector('[data-symbol]')?.getAttribute('data-symbol') || '';
+                lineTotalEl.textContent = symbol + (unitPrice * qty).toLocaleString(undefined, {minimumFractionDigits: 0, maximumFractionDigits: 2});
+              }
+            }
+          }
+          // Handle max state
+          const plusBtn = itemArticle.querySelector('button[aria-label="Increase quantity"]');
+          if (plusBtn) {
+            if (qty >= 20) {
+              plusBtn.disabled = true;
+              if (!itemArticle.querySelector('.max-limit-msg')) {
+                const msg = document.createElement('p');
+                msg.className = 'text-[10px] font-bold text-clay max-limit-msg';
+                msg.textContent = 'Maximum limit of 20 portions reached for this dish.';
+                itemArticle.querySelector('.space-y-2').appendChild(msg);
+              }
+            } else {
+              plusBtn.disabled = false;
+              const msg = itemArticle.querySelector('.max-limit-msg');
+              if (msg) msg.remove();
+            }
+          }
+        }
       } else {
         showToast(data.message || 'Could not update quantity.', 'error');
       }
@@ -217,7 +253,17 @@
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) {
         showToast('Dish removed', 'ok');
-        setTimeout(() => location.reload(), 300);
+        updatePlateSummary(data.count || 0, data.total || 0);
+        const itemArticle = button.closest('article');
+        if (itemArticle) {
+          itemArticle.style.opacity = '0';
+          itemArticle.style.transform = 'scale(0.95)';
+          setTimeout(() => itemArticle.remove(), 200);
+        }
+        // If plate is now empty, reload to show empty state cleanly
+        if ((data.count || 0) === 0) {
+          setTimeout(() => location.reload(), 400);
+        }
       } else {
         showToast(data.message || 'Could not remove dish.', 'error');
       }
