@@ -182,8 +182,18 @@
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) {
         showToast('Quantity updated', 'ok');
+        // Update badge and summary immediately for snappier feel
+        if (typeof data.count !== 'undefined') {
+          updatePlateBadge(data.count);
+        }
+        if (typeof data.total !== 'undefined') {
+          const symbol = document.querySelector('[data-symbol]')?.getAttribute('data-symbol') || '';
+          document.querySelectorAll('[data-plate-total]').forEach(el => {
+            el.textContent = symbol + data.total;
+          });
+        }
         // Soft reload to refresh line totals and max states accurately
-        setTimeout(() => location.reload(), 300);
+        setTimeout(() => location.reload(), 400);
       } else {
         showToast(data.message || 'Could not update quantity.', 'error');
       }
@@ -217,7 +227,10 @@
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) {
         showToast('Dish removed', 'ok');
-        setTimeout(() => location.reload(), 300);
+        if (typeof data.count !== 'undefined') {
+          updatePlateBadge(data.count);
+        }
+        setTimeout(() => location.reload(), 400);
       } else {
         showToast(data.message || 'Could not remove dish.', 'error');
       }
