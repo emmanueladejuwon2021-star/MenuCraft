@@ -1,6 +1,6 @@
 # MenuCraft (PHP Edition)
 
-> **Note:** This is a PHP + SQLite application. It requires a PHP host (Vercel, Render, VPS, etc.). GitHub Pages cannot run the backend.
+> **Note:** This is a PHP + SQLite application. It requires a PHP host (Vercel, Render, VPS, etc.). GitHub Pages cannot run the backend PHP/SQLite. Use Vercel or similar for the full app.
 
 A digital restaurant live menu, ordering system, and kitchen management application built in PHP and SQLite.
 
@@ -190,3 +190,11 @@ No critical backend or logic bugs were identified in the current review; the foc
 - **General Polish**: Continued defensive coding, accessibility, and reduction of unnecessary page reloads while preserving all existing CSRF, server-side pricing, and role checks.
 
 No critical backend or order-flow bugs were present. These changes improve perceived performance and mobile kitchen/guest UX.
+
+## Latest Polish (Dec 11 2026)
+
+- Clarified that GitHub Pages cannot run the PHP/SQLite backend; recommend Vercel or similar.
+- Refined mobile toast/bottom-nav clearance.
+- Improved plate AJAX feedback so badge and totals update immediately before the soft reload.
+
+The app remains free of critical logic or security bugs in the reviewed code paths.
