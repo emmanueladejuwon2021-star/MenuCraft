@@ -142,16 +142,16 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 /* Mobile toast positioning to avoid bottom nav */
 @media (max-width: 767px) {
   #toast-container {
-    bottom: 7.5rem;
+    bottom: 6.5rem;
     right: 1rem;
     left: 1rem;
     max-width: none;
   }
   body {
-    padding-bottom: 7rem;
+    padding-bottom: 6rem;
   }
   main {
-    padding-bottom: 8rem !important;
+    padding-bottom: 7rem !important;
   }
   .bottom-nav a {
     min-height: 48px;
