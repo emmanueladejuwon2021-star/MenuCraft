@@ -198,3 +198,13 @@ No critical backend or order-flow bugs were present. These changes improve perce
 - Improved plate AJAX feedback so badge and totals update immediately before the soft reload.
 
 The app remains free of critical logic or security bugs in the reviewed code paths.
+
+## Latest Polish (Dec 13 2026)
+
+- **Mobile & Safe Areas**: Improved bottom-nav and toast clearance using `env(safe-area-inset-bottom)` so content no longer collides with iPhone home indicators or similar notches.
+- **Image Fallbacks**: More robust client-side image error handling that preserves layout and uses a consistent container approach.
+- **Focus & Accessibility**: Stronger, consistent focus-visible rings across interactive elements; better sold-out badge contrast.
+- **Motion**: Hover effects on dish cards now respect `prefers-reduced-motion`.
+- **General**: Continued defensive coding and UX consistency while keeping all existing CSRF, server-side pricing, and role checks intact.
+
+No critical backend or order-flow bugs were present. These changes improve mobile reliability, accessibility, and perceived polish.

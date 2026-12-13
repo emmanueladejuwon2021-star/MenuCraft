@@ -158,11 +158,14 @@
     }
   };
 
-  // ---------- AJAX Plate quantity / remove ----------
+  // ---------- Update quantity ----------
   window.updatePlateQty = async function (id, qty, button) {
-    if (!button || button.disabled) return;
-    button.disabled = true;
-    button.classList.add('opacity-50');
+    if (window._updatingPlate) return;
+    window._updatingPlate = true;
+    if (button) {
+      button.disabled = true;
+      button.classList.add('btn-loading');
+    }
 
     const formData = new FormData();
     formData.append('action', 'update');
@@ -179,20 +182,13 @@
         },
         body: formData,
       });
+
       const data = await res.json().catch(() => ({}));
+
       if (res.ok && data.ok) {
+        updatePlateSummary(data.count || 0, data.total || 0);
         showToast('Quantity updated', 'ok');
-        // Update badge and summary immediately for snappier feel
-        if (typeof data.count !== 'undefined') {
-          updatePlateBadge(data.count);
-        }
-        if (typeof data.total !== 'undefined') {
-          const symbol = document.querySelector('[data-symbol]')?.getAttribute('data-symbol') || '';
-          document.querySelectorAll('[data-plate-total]').forEach(el => {
-            el.textContent = symbol + data.total;
-          });
-        }
-        // Soft reload to refresh line totals and max states accurately
+        // Soft reload the items area if present, else full reload
         setTimeout(() => location.reload(), 400);
       } else {
         showToast(data.message || 'Could not update quantity.', 'error');
@@ -200,15 +196,22 @@
     } catch (err) {
       showToast('Network error. Please try again.', 'error');
     } finally {
-      button.disabled = false;
-      button.classList.remove('opacity-50');
+      window._updatingPlate = false;
+      if (button) {
+        button.disabled = false;
+        button.classList.remove('btn-loading');
+      }
     }
   };
 
+  // ---------- Remove from plate ----------
   window.removeFromPlate = async function (id, button) {
-    if (!button || button.disabled) return;
-    if (!confirm('Remove this dish from your plate?')) return;
-    button.disabled = true;
+    if (window._removingFromPlate) return;
+    window._removingFromPlate = true;
+    if (button) {
+      button.disabled = true;
+      button.classList.add('btn-loading');
+    }
 
     const formData = new FormData();
     formData.append('action', 'remove');
@@ -224,12 +227,12 @@
         },
         body: formData,
       });
+
       const data = await res.json().catch(() => ({}));
+
       if (res.ok && data.ok) {
-        showToast('Dish removed', 'ok');
-        if (typeof data.count !== 'undefined') {
-          updatePlateBadge(data.count);
-        }
+        updatePlateSummary(data.count || 0, data.total || 0);
+        showToast('Dish removed from plate', 'ok');
         setTimeout(() => location.reload(), 400);
       } else {
         showToast(data.message || 'Could not remove dish.', 'error');
@@ -237,23 +240,26 @@
     } catch (err) {
       showToast('Network error. Please try again.', 'error');
     } finally {
-      button.disabled = false;
+      window._removingFromPlate = false;
+      if (button) {
+        button.disabled = false;
+        button.classList.remove('btn-loading');
+      }
     }
   };
 
   // ---------- Stock toggle ----------
-  window.toggleStock = async function (id, name, button) {
-    if (!button || button.disabled) return;
-    const isCurrentlyOn = button.classList.contains('bg-pine');
-    const newAvailable = isCurrentlyOn ? 0 : 1;
+  window.toggleStock = async function (id, button) {
+    if (window._togglingStock) return;
+    window._togglingStock = true;
+    const originalPressed = button.getAttribute('aria-pressed');
+    button.disabled = true;
+    button.classList.add('btn-loading');
 
     const formData = new FormData();
+    formData.append('action', 'toggle');
     formData.append('id', id);
-    formData.append('is_available', newAvailable);
     formData.append('csrf_token', getCsrfToken());
-
-    button.classList.add('btn-loading');
-    button.disabled = true;
 
     try {
       const res = await fetch('stock.php', {
@@ -268,40 +274,22 @@
       const data = await res.json().catch(() => ({}));
 
       if (res.ok && data.ok) {
-        showToast(data.message || (newAvailable ? `${name} marked in stock` : `${name} marked sold out`), 'ok');
-
-        // Update UI in place — keep track and dot in sync with the server state
-        const dot = button.querySelector('.stock-dot');
-        const label = document.getElementById(`stock-label-${id}`);
-        if (dot) {
-          dot.classList.toggle('bg-white', newAvailable);
-          dot.classList.toggle('text-pine', newAvailable);
-          dot.classList.toggle('bg-ink', !newAvailable);
-          dot.classList.toggle('text-canvas', !newAvailable);
-          dot.classList.toggle('ml-auto', newAvailable);
-          dot.classList.toggle('ml-0', !newAvailable);
-          dot.textContent = newAvailable ? 'ON' : 'OFF';
-        }
-        if (label) {
-          label.textContent = newAvailable ? '● In stock' : '○ Sold out';
-          label.classList.toggle('text-pine', newAvailable);
-          label.classList.toggle('text-danger', !newAvailable);
-        }
-        // Track color: on = pine, off = card (matches initial markup)
-        button.classList.toggle('bg-pine', newAvailable);
-        button.classList.toggle('border-pine', newAvailable);
-        button.classList.toggle('bg-card', !newAvailable);
-        button.classList.toggle('border-line', !newAvailable);
-        button.setAttribute('aria-pressed', newAvailable ? 'true' : 'false');
-        button.setAttribute('aria-label', newAvailable ? `Mark ${name} sold out` : `Put ${name} back in stock`);
+        const available = !!data.available;
+        button.setAttribute('aria-pressed', available ? 'true' : 'false');
+        const label = button.querySelector('.stock-label');
+        if (label) label.textContent = available ? 'In stock' : 'Sold out';
+        showToast(available ? 'Marked in stock' : 'Marked sold out', 'ok');
       } else {
+        button.setAttribute('aria-pressed', originalPressed);
         showToast(data.message || 'Could not update stock.', 'error');
       }
     } catch (err) {
+      button.setAttribute('aria-pressed', originalPressed);
       showToast('Network error. Please try again.', 'error');
     } finally {
-      button.classList.remove('btn-loading');
+      window._togglingStock = false;
       button.disabled = false;
+      button.classList.remove('btn-loading');
     }
   };
 
@@ -365,17 +353,21 @@ document.addEventListener('submit', function(e) {
   }
 });
 
-// Image error fallback - improved with better cleanup
+// Image error fallback - improved with better cleanup and layout preservation
 document.addEventListener('error', function(e) {
   if (e.target.tagName === 'IMG') {
-    e.target.style.display = 'none';
-    const parent = e.target.parentElement;
+    const img = e.target;
+    img.style.display = 'none';
+    const parent = img.parentElement;
     if (parent && !parent.querySelector('.img-fallback')) {
+      // Ensure parent can contain absolute fallback
+      if (!parent.classList.contains('img-container')) {
+        parent.classList.add('img-container');
+        parent.style.position = parent.style.position || 'relative';
+      }
       const fallback = document.createElement('div');
-      fallback.className = 'img-fallback flex items-center justify-center bg-paper text-muted text-xs font-medium rounded';
+      fallback.className = 'img-fallback flex items-center justify-center bg-paper text-muted text-2xl';
       fallback.textContent = '\ud83c\udf7d\ufe0f';
-      fallback.style.minHeight = e.target.offsetHeight ? e.target.offsetHeight + 'px' : '8rem';
-      fallback.style.width = e.target.offsetWidth ? e.target.offsetWidth + 'px' : '100%';
       parent.appendChild(fallback);
     }
   }

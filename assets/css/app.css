@@ -282,3 +282,52 @@ button[aria-pressed] {
 .empty-state, .rounded-3xl.border-dashed {
   transition: border-color 0.2s;
 }
+
+/* Extra UI polish (Dec 2026) */
+/* Stronger mobile bottom-nav clearance and safe areas */
+@media (max-width: 767px) {
+  main {
+    padding-bottom: calc(7rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  #toast-container {
+    bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Better image containers so fallbacks don't collapse layout */
+.img-container {
+  position: relative;
+  overflow: hidden;
+}
+.img-fallback {
+  position: absolute;
+  inset: 0;
+  min-height: unset;
+}
+
+/* Consistent focus ring for interactive elements */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid var(--color-pine);
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
+
+/* Improved sold-out badge readability */
+.sold-out-badge {
+  background: var(--danger);
+  color: white;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+}
+
+/* Subtle hover lift on cards without motion preference issues */
+@media (prefers-reduced-motion: no-preference) {
+  .dish-card:hover {
+    transform: translateY(-2px);
+  }
+}
