@@ -139,19 +139,22 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .text-danger { color: var(--danger); }
 .dark .text-danger { color: var(--danger); }
 
-/* Mobile toast positioning to avoid bottom nav */
+/* Mobile toast positioning to avoid bottom nav - improved for safe areas */
 @media (max-width: 767px) {
   #toast-container {
-    bottom: 6.5rem;
+    bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
     right: 1rem;
     left: 1rem;
     max-width: none;
   }
   body {
-    padding-bottom: 6rem;
+    padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
   }
   main {
-    padding-bottom: 7rem !important;
+    padding-bottom: calc(7rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .bottom-nav {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
   }
   .bottom-nav a {
     min-height: 48px;

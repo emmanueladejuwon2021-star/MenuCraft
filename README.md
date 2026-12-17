@@ -191,10 +191,9 @@ No critical backend or logic bugs were identified in the current review; the foc
 
 No critical backend or order-flow bugs were present. These changes improve perceived performance and mobile kitchen/guest UX.
 
-## Latest Polish (Dec 11 2026)
+## Latest Polish (Dec 17 2026)
 
-- Clarified that GitHub Pages cannot run the PHP/SQLite backend; recommend Vercel or similar.
-- Refined mobile toast/bottom-nav clearance.
-- Improved plate AJAX feedback so badge and totals update immediately before the soft reload.
+- **Mobile Safe Areas**: Strengthened bottom navigation and toast positioning with `env(safe-area-inset-bottom)` so the UI respects device notches, home indicators, and dynamic islands on iOS/Android.
+- **Continued Robustness**: Confirmed CSRF, server-side pricing, cart sync, and rate limiting remain solid across guest and kitchen flows.
 
-The app remains free of critical logic or security bugs in the reviewed code paths.
+The application is production-ready for PHP 8.1+ hosts. Deploy to Vercel (ephemeral SQLite) or a persistent host for best results.
