@@ -91,6 +91,13 @@
     });
   }
 
+  // Simple money formatter matching server-side (symbol + number, 0 or 2 decimals)
+  function formatMoney(symbol, amount) {
+    const num = Number(amount) || 0;
+    const decimals = (num % 1 === 0) ? 0 : 2;
+    return (symbol || '') + num.toLocaleString(undefined, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+  }
+
   // Update summary totals on plate page
   function updatePlateSummary(count, total) {
     updatePlateBadge(count);
@@ -100,9 +107,8 @@
     });
     const totalEls = document.querySelectorAll('[data-plate-total]');
     totalEls.forEach(el => {
-      // Keep existing currency symbol by replacing only the number part if possible, or just set text
       const symbol = el.getAttribute('data-symbol') || '';
-      el.textContent = symbol + total;
+      el.textContent = formatMoney(symbol, total);
     });
   }
 
@@ -189,7 +195,7 @@
         if (typeof data.total !== 'undefined') {
           const symbol = document.querySelector('[data-symbol]')?.getAttribute('data-symbol') || '';
           document.querySelectorAll('[data-plate-total]').forEach(el => {
-            el.textContent = symbol + data.total;
+            el.textContent = formatMoney(symbol, data.total);
           });
         }
         // Soft reload to refresh line totals and max states accurately
