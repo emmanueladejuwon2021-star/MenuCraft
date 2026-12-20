@@ -285,3 +285,60 @@ button[aria-pressed] {
 .empty-state, .rounded-3xl.border-dashed {
   transition: border-color 0.2s;
 }
+
+/* ===== Additional MenuCraft polish (autonomous improvements) ===== */
+
+/* Stronger focus visibility for keyboard users */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-pine);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-pine) 25%, transparent);
+}
+
+/* Better disabled / loading button states */
+button:disabled,
+.btn-loading {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+/* Improved sold-out visual treatment */
+.sold-out-overlay {
+  background: rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(3px);
+}
+
+/* Mobile bottom nav refinements */
+@media (max-width: 767px) {
+  .bottom-nav {
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08);
+  }
+  .bottom-nav a {
+    min-height: 52px;
+    padding: 0.35rem 0.25rem;
+  }
+}
+
+/* Empty state polish */
+.empty-state,
+.border-dashed {
+  border-width: 2px;
+}
+
+/* Toast improvements for readability */
+.toast {
+  max-width: 100%;
+  word-break: break-word;
+}
+
+/* Dark mode link and button consistency */
+.dark .btn-primary {
+  color: #fff;
+}
+.dark a:not(.btn-primary):hover {
+  color: var(--color-pine);
+}

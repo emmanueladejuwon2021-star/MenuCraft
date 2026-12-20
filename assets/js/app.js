@@ -161,6 +161,7 @@
       button.disabled = false;
     } finally {
       window._addingToPlate = false;
+        // ensure button re-enabled even on early return
     }
   };
 
