@@ -364,11 +364,18 @@ document.addEventListener('submit', function(e) {
   const form = e.target;
   if (form.tagName !== 'FORM') return;
   // Skip if already handled by AJAX plate actions
-  if (form.closest('[data-ajax-plate]')) return;
+  if (form.closest('[data-ajax-plate]') || form.hasAttribute('data-ajax')) return;
   const btn = form.querySelector('button[type="submit"], input[type="submit"]');
   if (btn && !btn.classList.contains('btn-loading') && !btn.disabled) {
     btn.classList.add('btn-loading');
     btn.disabled = true;
+    // Re-enable after 10s as safety (in case of network hang)
+    setTimeout(() => {
+      if (btn.disabled) {
+        btn.disabled = false;
+        btn.classList.remove('btn-loading');
+      }
+    }, 10000);
   }
 });
 

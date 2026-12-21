@@ -188,9 +188,15 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   transition: all 0.2s ease;
 }
 
-/* Better empty states */
+/* Better mobile form inputs */
+input, select, textarea {
+  font-size: 16px; /* Prevents iOS zoom on focus */
+}
+
+/* Improved empty plate / no results states */
 .empty-state {
   border-style: dashed;
+  border-color: var(--border-line);
 }
 
 /* High contrast for dark mode links */

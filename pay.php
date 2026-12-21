@@ -26,50 +26,50 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!check_rate_limit('order_create', 5, 600)) {
         $error = "Too many orders in a short time. Please wait a few minutes before sending another.";
     } else {
-    $submittedName = clean_label($_POST['name'] ?? $name, 80);
-    $submittedPhone = clean_label($_POST['phone'] ?? $phone, 30);
-    $submittedNote = clean_label($_POST['note'] ?? '', 240);
-    $email = $signedGuest ? ($currentUser['email'] ?? '') : '';
+        $submittedName = clean_label($_POST['name'] ?? $name, 80);
+        $submittedPhone = clean_label($_POST['phone'] ?? $phone, 30);
+        $submittedNote = clean_label($_POST['note'] ?? '', 240);
+        $email = $signedGuest ? ($currentUser['email'] ?? '') : '';
 
-    if ($submittedName === '') {
-        $error = "Add your name so the kitchen can identify your order.";
-    } else {
-        if ($email === '') {
-            $slug = strtolower(preg_replace('/[^a-z0-9]+/i', '-', $submittedName)) ?: 'guest';
-            $email = "walkin:{$slug}-" . bin2hex(random_bytes(4));
+        if ($submittedName === '') {
+            $error = "Add your name so the kitchen can identify your order.";
+        } else {
+            if ($email === '') {
+                $slug = strtolower(preg_replace('/[^a-z0-9]+/i', '-', $submittedName)) ?: 'guest';
+                $email = "walkin:{$slug}-" . bin2hex(random_bytes(4));
+            }
+
+            try {
+                $menuRows = $db->query("SELECT id, name, price, is_available, image_url FROM menu_items")->fetchAll();
+                $built = buildOrderLines($plate, $menuRows);
+
+                $payRef = 'COUNTER-' . substr((string)time(), -8);
+                $viewToken = bin2hex(random_bytes(18));
+                $createdAt = gmdate('Y-m-d\TH:i:s\Z');
+
+                $stmt = $db->prepare("INSERT INTO orders (guest_name, guest_email, phone, note, items_json, total, paid, pay_ref, status, view_token, created_at) VALUES (?, ?, ?, ?, ?, ?, 0, ?, 'New', ?, ?)");
+                $stmt->execute([
+                    $submittedName,
+                    $email,
+                    $submittedPhone,
+                    $submittedNote,
+                    json_encode($built['lines']),
+                    $built['total'],
+                    $payRef,
+                    $viewToken,
+                    $createdAt
+                ]);
+
+                clear_cart();
+                add_ticket($viewToken);
+
+                flash('ok', "Order sent successfully! Pay at the counter when called.");
+                header('Location: my-orders.php');
+                exit;
+            } catch (Exception $e) {
+                $error = $e->getMessage() ?: "Could not send the order. Please try again.";
+            }
         }
-
-        try {
-            $menuRows = $db->query("SELECT id, name, price, is_available, image_url FROM menu_items")->fetchAll();
-            $built = buildOrderLines($plate, $menuRows);
-
-            $payRef = 'COUNTER-' . substr((string)time(), -8);
-            $viewToken = bin2hex(random_bytes(18));
-            $createdAt = gmdate('Y-m-d\TH:i:s\Z');
-
-            $stmt = $db->prepare("INSERT INTO orders (guest_name, guest_email, phone, note, items_json, total, paid, pay_ref, status, view_token, created_at) VALUES (?, ?, ?, ?, ?, ?, 0, ?, 'New', ?, ?)");
-            $stmt->execute([
-                $submittedName,
-                $email,
-                $submittedPhone,
-                $submittedNote,
-                json_encode($built['lines']),
-                $built['total'],
-                $payRef,
-                $viewToken,
-                $createdAt
-            ]);
-
-            clear_cart();
-            add_ticket($viewToken);
-
-            flash('ok', "Order sent successfully! Pay at the counter when called.");
-            header('Location: my-orders.php');
-            exit;
-        } catch (Exception $e) {
-            $error = $e->getMessage() ?: "Could not send the order. Please try again.";
-        }
-    }
     }
 }
 
