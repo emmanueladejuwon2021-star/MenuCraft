@@ -341,10 +341,23 @@ button:disabled,
   word-break: break-word;
 }
 
-/* Dark mode link and button consistency */
-.dark .btn-primary {
-  color: #fff;
+/* Better dish card hover and focus for accessibility */
+.dish-card:focus-within {
+  outline: 2px solid var(--color-pine);
+  outline-offset: 2px;
 }
-.dark a:not(.btn-primary):hover {
-  color: var(--color-pine);
+
+/* Improved mobile floating checkout */
+@media (max-width: 767px) {
+  .fixed.inset-x-3.bottom-16 {
+    bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Smoother quantity buttons */
+button[aria-label*="quantity"] {
+  transition: background-color 0.15s, transform 0.1s;
+}
+button[aria-label*="quantity"]:active {
+  transform: scale(0.92);
 }
