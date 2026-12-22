@@ -196,4 +196,11 @@ No critical backend or order-flow bugs were present. These changes improve perce
 - **Mobile Safe Areas**: Strengthened bottom navigation and toast positioning with `env(safe-area-inset-bottom)` so the UI respects device notches, home indicators, and dynamic islands on iOS/Android.
 - **Continued Robustness**: Confirmed CSRF, server-side pricing, cart sync, and rate limiting remain solid across guest and kitchen flows.
 
-The application is production-ready for PHP 8.1+ hosts. Deploy to Vercel (ephemeral SQLite) or a persistent host for best results.
+## Autonomous Improvements (Dec 22 2026)
+
+- **Smoother Plate Interactions**: Quantity and remove actions now update the plate badge and summary totals immediately via AJAX before a short soft reload, improving perceived performance on mobile.
+- **Stronger Error Recovery**: Button states are reliably restored if network or server errors occur during plate updates.
+- **Accessibility & Polish**: Enhanced focus styles on dish cards, refined mobile floating checkout positioning with safe-area support, and smoother active states on quantity buttons.
+- **Defensive Coding**: Continued protection against double submissions and consistent CSRF + server-side price validation.
+
+The core order flow, kitchen tools, and security model remain unchanged and solid. These changes focus on UX responsiveness and robustness.
