@@ -161,7 +161,6 @@
       button.disabled = false;
     } finally {
       window._addingToPlate = false;
-        // ensure button re-enabled even on early return
     }
   };
 
@@ -189,24 +188,16 @@
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) {
         showToast('Quantity updated', 'ok');
-        // Update badge and summary immediately for snappier feel
-        if (typeof data.count !== 'undefined') {
-          updatePlateBadge(data.count);
-        }
-        if (typeof data.total !== 'undefined') {
-          const symbol = document.querySelector('[data-symbol]')?.getAttribute('data-symbol') || '';
-          document.querySelectorAll('[data-plate-total]').forEach(el => {
-            el.textContent = formatMoney(symbol, data.total);
-          });
-        }
-        // Soft reload to refresh line totals and max states accurately
-        setTimeout(() => location.reload(), 400);
+        updatePlateSummary(data.count || 0, data.total || 0);
+        // Soft reload to keep line totals and max-qty states accurate
+        setTimeout(() => location.reload(), 350);
       } else {
         showToast(data.message || 'Could not update quantity.', 'error');
+        button.disabled = false;
+        button.classList.remove('opacity-50');
       }
     } catch (err) {
       showToast('Network error. Please try again.', 'error');
-    } finally {
       button.disabled = false;
       button.classList.remove('opacity-50');
     }
@@ -234,16 +225,14 @@
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) {
         showToast('Dish removed', 'ok');
-        if (typeof data.count !== 'undefined') {
-          updatePlateBadge(data.count);
-        }
-        setTimeout(() => location.reload(), 400);
+        updatePlateSummary(data.count || 0, data.total || 0);
+        setTimeout(() => location.reload(), 350);
       } else {
         showToast(data.message || 'Could not remove dish.', 'error');
+        button.disabled = false;
       }
     } catch (err) {
       showToast('Network error. Please try again.', 'error');
-    } finally {
       button.disabled = false;
     }
   };
@@ -343,7 +332,7 @@
         return;
       }
       const link = document.createElement('a');
-      link.download = 'menucraft-qr.png';
+      link.download = 'menucraft-qr.png');
       link.href = canvas.toDataURL('image/png');
       link.click();
       showToast('QR code downloaded', 'ok');
