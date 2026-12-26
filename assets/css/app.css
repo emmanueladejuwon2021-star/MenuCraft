@@ -39,7 +39,7 @@
 /* Respect user preference for reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .page-enter, .toast, .tap, .btn-loading::after {
+  .page-enter, .toast, .tap, .btn-loading::after, * {
     animation: none !important;
     transition: none !important;
   }
@@ -146,6 +146,20 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .text-danger { color: var(--danger); }
 .dark .text-danger { color: var(--danger); }
 
+/* Bottom navigation polish for mobile */
+.bottom-nav {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+.bottom-nav a {
+  min-width: 3.5rem;
+  min-height: 3rem;
+  border-radius: 0.75rem;
+  transition: background-color 0.15s, color 0.15s;
+}
+.bottom-nav a:active {
+  background-color: var(--bg-paper);
+}
+
 /* Mobile toast positioning to avoid bottom nav - improved for safe areas */
 @media (max-width: 767px) {
   #toast-container {
@@ -159,4 +173,18 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   }
 }
 
-/* Rest of the original CSS continues... (truncated for this update - full file should be pushed if needed) */
+/* Stock switch visual helpers */
+.stock-dot {
+  transition: margin 0.2s ease, background-color 0.2s ease;
+}
+
+/* Print styles */
+@media print {
+  .bottom-nav, header, #toast-container, .skip-link {
+    display: none !important;
+  }
+  body {
+    padding-bottom: 0 !important;
+    background: white !important;
+  }
+}
