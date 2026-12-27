@@ -188,3 +188,39 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     background: white !important;
   }
 }
+
+/* Additional polish for dish cards and interactions */
+.dish-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.dish-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
+}
+
+/* Better focus for interactive elements */
+button, a, input, select, textarea {
+  transition: all 0.15s ease;
+}
+
+/* Empty state improvements */
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--text-muted);
+}
+
+/* Loading skeleton utility */
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-paper) 25%, var(--border-line) 50%, var(--bg-paper) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+  border-radius: 0.5rem;
+}
+@keyframes skeleton-loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; }
+}
