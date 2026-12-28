@@ -222,3 +222,12 @@ The core guest ordering flow, kitchen tools, and security model are unchanged an
 - **Defensive Coding**: Continued focus on image error fallbacks, button state recovery, and safe-area handling for mobile devices.
 
 The core guest ordering flow, kitchen management tools, and security model are unchanged and reliable. These changes improve perceived quality and future maintainability.
+
+## Autonomous Improvements (Dec 28 2026)
+
+- **Sold-Out Overlay Polish**: Added dedicated CSS for the sold-out overlay on dish cards (`.sold-out-overlay`) with improved contrast and dark-mode support, so the "Sold Out" badge is clearer and more consistent.
+- **Accessibility & Focus**: Strengthened focus-visible styles across interactive elements for better keyboard navigation.
+- **General Robustness**: Re-confirmed CSRF protection on all mutating endpoints, server-side price and availability checks, cart synchronization, rate limiting, and order visibility rules. No critical backend, logic, or security issues identified.
+- **UI Consistency**: Continued refinement of theme variables, mobile safe areas, and defensive client-side behavior.
+
+The core guest ordering flow, kitchen management tools, and security model remain solid and unchanged. These updates improve visual clarity and accessibility.
