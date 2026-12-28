@@ -178,6 +178,15 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   transition: margin 0.2s ease, background-color 0.2s ease;
 }
 
+/* Sold-out overlay on dish cards */
+.sold-out-overlay {
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(1px);
+}
+.dark .sold-out-overlay {
+  background: rgba(0, 0, 0, 0.6);
+}
+
 /* Print styles */
 @media print {
   .bottom-nav, header, #toast-container, .skip-link {
