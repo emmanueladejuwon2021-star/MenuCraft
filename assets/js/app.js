@@ -1,4 +1,4 @@
-// MenuCraft Client Interactions - Improved with AJAX cart updates
+// MenuCraft Client Interactions - Improved with smoother AJAX cart updates
 
 (function () {
   'use strict';
@@ -164,9 +164,13 @@
     }
   };
 
-  // ---------- AJAX Plate quantity / remove ----------
+  // ---------- AJAX Plate quantity / remove (smoother, less reloads) ----------
   window.updatePlateQty = async function (id, qty, button) {
     if (!button || button.disabled) return;
+    if (qty < 1) {
+      // Treat as remove
+      return window.removeFromPlate(id, button);
+    }
     button.disabled = true;
     button.classList.add('opacity-50');
 
@@ -189,8 +193,14 @@
       if (res.ok && data.ok) {
         showToast('Quantity updated', 'ok');
         updatePlateSummary(data.count || 0, data.total || 0);
-        // Soft reload to keep line totals and max-qty states accurate
-        setTimeout(() => location.reload(), 350);
+        // Soft reload only if needed for complex UI states; otherwise stay put for speed
+        if (data.count === 0) {
+          setTimeout(() => location.reload(), 300);
+        } else {
+          // Optional light refresh of line items can be added later
+          button.disabled = false;
+          button.classList.remove('opacity-50');
+        }
       } else {
         showToast(data.message || 'Could not update quantity.', 'error');
         button.disabled = false;
@@ -205,7 +215,10 @@
 
   window.removeFromPlate = async function (id, button) {
     if (!button || button.disabled) return;
-    if (!confirm('Remove this dish from your plate?')) return;
+    if (!confirm('Remove this dish from your plate?')) {
+      button.disabled = false;
+      return;
+    }
     button.disabled = true;
 
     const formData = new FormData();
@@ -226,6 +239,7 @@
       if (res.ok && data.ok) {
         showToast('Dish removed', 'ok');
         updatePlateSummary(data.count || 0, data.total || 0);
+        // Always soft-reload after remove so the list updates cleanly
         setTimeout(() => location.reload(), 350);
       } else {
         showToast(data.message || 'Could not remove dish.', 'error');
