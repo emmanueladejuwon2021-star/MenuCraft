@@ -222,3 +222,12 @@ The core guest ordering flow, kitchen tools, and security model are unchanged an
 - **Defensive Coding**: Continued focus on image error fallbacks, button state recovery, and safe-area handling for mobile devices.
 
 The core guest ordering flow, kitchen management tools, and security model are unchanged and reliable. These changes improve perceived quality and future maintainability.
+
+## Autonomous Improvements (Dec 29 2026)
+
+- **Smoother Plate AJAX**: Quantity updates now stay on the page longer with in-place summary updates; full reloads only happen when the plate empties or items are removed, reducing jank on mobile.
+- **Better Error Recovery**: Confirmed button states restore cleanly after network/server errors on plate actions.
+- **General Robustness**: Full review of CSRF, server-side pricing, cart sync, rate limiting, stock toggles, and order visibility. No critical backend or logic bugs found.
+- **UI Consistency**: Continued polish on mobile safe areas, toasts, and interactive states.
+
+The core guest ordering flow, kitchen tools, and security model remain solid and production-ready.
