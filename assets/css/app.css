@@ -189,14 +189,30 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   }
 }
 
-/* Additional polish for dish cards and interactions */
-.dish-card {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+/* Better button and interactive states */
+.btn-primary {
+  background: var(--color-pine);
+  color: white;
+  transition: background 0.15s, transform 0.1s;
 }
-.dish-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-card);
+.btn-primary:hover { background: var(--color-pine-hover); }
+.btn-primary:active { transform: scale(0.98); }
+
+/* Ensure long text doesn't overflow on mobile */
+.truncate-mobile {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
+@media (min-width: 640px) {
+  .truncate-mobile { white-space: normal; }
+}
+
+/* Improved card hover for touch devices */
+@media (hover: none) {
+  .dish-card:hover { transform: none; }
+}
+
 
 /* Better focus for interactive elements */
 button, a, input, select, textarea {

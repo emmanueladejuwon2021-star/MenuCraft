@@ -24,6 +24,12 @@ $currentUser = get_current_user_session();
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#1a7f5a" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#121410" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="<?= htmlspecialchars($settings['restaurant_name']) ?>">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>">
+
+
   <meta property="og:title" content="<?= htmlspecialchars($settings['restaurant_name']) ?> — Live Digital Menu">
   <meta property="og:description" content="Browse today’s menu, add to your plate, and track your order in real time.">
   <meta property="og:type" content="website">

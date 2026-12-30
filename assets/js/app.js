@@ -151,10 +151,12 @@
           button.disabled = false;
         }, 1400);
       } else {
-        showToast(data.message || 'Could not add dish. Try again.', 'error');
+        const msg = data.message || (res.status === 400 ? 'This dish is sold out or unavailable.' : 'Could not add dish. Try again.');
+        showToast(msg, 'error');
         button.classList.remove('btn-loading');
         button.disabled = false;
       }
+
     } catch (err) {
       showToast('Network error. Please try again.', 'error');
       button.classList.remove('btn-loading');
