@@ -222,3 +222,11 @@ The core guest ordering flow, kitchen tools, and security model are unchanged an
 - **Defensive Coding**: Continued focus on image error fallbacks, button state recovery, and safe-area handling for mobile devices.
 
 The core guest ordering flow, kitchen management tools, and security model are unchanged and reliable. These changes improve perceived quality and future maintainability.
+
+## Autonomous Improvements (Dec 31 2026)
+
+- **UI Polish**: Enhanced dish card hover effects with lift and shadow, larger minimum touch targets (44px) for buttons and interactive elements, improved sticky filter positioning on mobile, and better muted text contrast in dark mode.
+- **JS Robustness**: Fixed confirm-dialog early return in removeFromPlate to properly restore button state; continued strong error recovery and AJAX feedback.
+- **General**: Confirmed no critical backend or logic bugs. CSRF, server-side pricing, cart sync, and rate limiting remain solid. Focus remains on mobile UX, accessibility, and perceived performance.
+
+These targeted improvements continue the pattern of defensive coding and polished guest/kitchen experience without altering core order or security flows.
