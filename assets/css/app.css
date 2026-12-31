@@ -213,7 +213,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .dish-card:hover { transform: none; }
 }
 
-
 /* Better focus for interactive elements */
 button, a, input, select, textarea {
   transition: all 0.15s ease;
@@ -239,4 +238,40 @@ button, a, input, select, textarea {
 }
 @media (prefers-reduced-motion: reduce) {
   .skeleton { animation: none; }
+}
+
+/* Additional UI Polish - Dec 31 2026 */
+
+/* Dish cards */
+.dish-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.dish-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
+  border-color: var(--color-pine);
+}
+
+/* Quantity controls larger touch targets */
+.qty-btn {
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+}
+
+/* Improved sticky filter on mobile */
+@media (max-width: 767px) {
+  .sticky-filter {
+    top: 3.75rem !important;
+  }
+}
+
+/* Better contrast for muted text in dark mode */
+.dark .text-muted {
+  color: #b8b3ab;
+}
+
+/* Ensure buttons have minimum touch size */
+button, .tap {
+  min-height: 44px;
+  min-width: 44px;
 }
