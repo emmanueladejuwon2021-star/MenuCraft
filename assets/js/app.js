@@ -207,7 +207,10 @@
 
   window.removeFromPlate = async function (id, button) {
     if (!button || button.disabled) return;
-    if (!confirm('Remove this dish from your plate?')) return;
+    if (!confirm('Remove this dish from your plate?')) {
+      button.disabled = false;
+      return;
+    }
     button.disabled = true;
 
     const formData = new FormData();
