@@ -54,19 +54,14 @@ foreach ($items as $item) {
     }
 }
 
+$title = "Stock Control";
+$hint = "Tap switches to mark dishes sold out or back in stock. Changes are live.";
+
 require_once __DIR__ . '/includes/header.php';
 require_once __DIR__ . '/includes/kitchen_nav.php';
 ?>
 
 <section class="page-enter space-y-6 pb-12">
-  <div>
-    <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-pine">
-      <span>📊 Stock Control</span>
-    </div>
-    <h1 class="mt-1 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">Sold Out Switches</h1>
-    <p class="mt-1 text-sm text-muted">Big tactile buttons for kitchen tablets. Tap to mark a dish sold out or put it back in stock instantly.</p>
-  </div>
-
   <div class="space-y-6">
     <?php foreach ($byCategory as $catId => $group): ?>
       <?php if (empty($group['dishes'])) continue; ?>
