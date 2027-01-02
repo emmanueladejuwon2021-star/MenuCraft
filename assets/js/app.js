@@ -116,13 +116,10 @@
     const data = await plateAction('update', id, { qty });
     if (button) button.disabled = false;
     if (data && qty === 0) {
-      // Remove the card if qty hits 0
       const card = button?.closest('article');
       if (card) card.remove();
-      // If plate is now empty, reload to show empty state
       if (data.count === 0) location.reload();
     } else if (data) {
-      // Update the displayed qty in the row
       const qtySpan = button?.parentElement?.querySelector('span');
       if (qtySpan) qtySpan.textContent = qty;
     }
@@ -139,5 +136,56 @@
     }
   };
 
-  // Auto-submit search forms on Enter already handled by form; enhance onchange where present
+  // Kitchen stock toggle
+  window.toggleStock = async function (id, name, button) {
+    const currentlyOn = button.getAttribute('aria-pressed') === 'true';
+    const newState = currentlyOn ? 0 : 1;
+    button.disabled = true;
+
+    const form = new FormData();
+    form.append('id', id);
+    form.append('is_available', newState);
+    form.append('csrf_token', csrfToken);
+
+    try {
+      const res = await fetch('stock.php', {
+        method: 'POST',
+        headers: {
+          'X-Requested-With': 'XMLHttpRequest',
+          'Accept': 'application/json',
+          'X-CSRF-TOKEN': csrfToken,
+        },
+        body: form,
+      });
+      const data = await res.json();
+      if (!data.ok) {
+        showToast(data.message || 'Could not update stock', 'error');
+        button.disabled = false;
+        return;
+      }
+
+      // Update UI
+      const isAvail = data.is_available === 1 || data.is_available === true;
+      button.setAttribute('aria-pressed', isAvail ? 'true' : 'false');
+      button.className = button.className.replace(/border-pine bg-pine|border-line bg-card/g, '');
+      button.classList.add(isAvail ? 'border-pine' : 'border-line', isAvail ? 'bg-pine' : 'bg-card');
+
+      const dot = button.querySelector('.stock-dot');
+      if (dot) {
+        dot.className = `stock-dot flex h-9 w-9 items-center justify-center rounded-full shadow-md font-extrabold text-xs transition-all duration-200 ${isAvail ? 'ml-auto bg-white text-pine' : 'ml-0 bg-ink text-canvas'}`;
+        dot.textContent = isAvail ? 'ON' : 'OFF';
+      }
+
+      const label = document.getElementById(`stock-label-${id}`);
+      if (label) {
+        label.className = `text-xs font-bold mt-0.5 ${isAvail ? 'text-pine' : 'text-red-600'}`;
+        label.textContent = isAvail ? '● In stock' : '○ Sold out';
+      }
+
+      showToast(data.message || (isAvail ? `${name} back in stock` : `${name} marked sold out`));
+    } catch (err) {
+      showToast('Network error. Please try again.', 'error');
+    }
+    button.disabled = false;
+  };
 })();
