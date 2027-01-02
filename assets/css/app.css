@@ -1,1 +1,127 @@
-PLACEHOLDER_CSS
+:root {
+  --color-pine: #1a7f5a;
+  --color-pine-hover: #15684a;
+  --color-pine-light: #e6f4ef;
+  --color-clay: #c45c26;
+  --bg-canvas: #f7f6f3;
+  --bg-card: #ffffff;
+  --bg-paper: #f0eee9;
+  --border-line: #e5e2db;
+  --text-ink: #1c1917;
+  --text-muted: #78716c;
+  --color-invert: #ffffff;
+  --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.06);
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.dark {
+  --color-pine: #2d9f6f;
+  --color-pine-hover: #248a5e;
+  --color-pine-light: #1a3d2e;
+  --color-clay: #e07a3d;
+  --bg-canvas: #121410;
+  --bg-card: #1c1f1a;
+  --bg-paper: #252820;
+  --border-line: #3a3d35;
+  --text-ink: #f5f5f4;
+  --text-muted: #a8a29e;
+  --color-invert: #121410;
+  --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.3);
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--color-pine);
+  color: white;
+  padding: 8px 16px;
+  z-index: 100;
+  border-radius: 0 0 8px 0;
+  transition: top 0.2s ease;
+  font-weight: 600;
+}
+.skip-link:focus {
+  top: 0;
+}
+
+.page-enter {
+  animation: fadeInUp 0.45s ease-out;
+}
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#toast-container {
+  position: fixed;
+  bottom: 88px;
+  right: 16px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+.toast {
+  pointer-events: auto;
+  background: var(--bg-card);
+  border: 1px solid var(--border-line);
+  color: var(--text-ink);
+  padding: 12px 16px;
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+  font-size: 14px;
+  font-weight: 500;
+  max-width: 300px;
+  animation: slideInRight 0.3s ease;
+}
+.toast.ok {
+  border-left: 4px solid var(--color-pine);
+}
+.toast.error {
+  border-left: 4px solid #dc2626;
+}
+@keyframes slideInRight {
+  from {
+    transform: translateX(120%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Hide scrollbar for category tabs */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Sold out overlay */
+.sold-out-overlay {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+/* Smooth transitions for theme */
+* {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.15s ease;
+}
