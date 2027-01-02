@@ -81,7 +81,7 @@ require_once __DIR__ . '/includes/kitchen_nav.php';
             <div class="flex items-center justify-between gap-3 rounded-2xl bg-paper/80 p-3.5 border border-line/60 transition-all hover:bg-paper">
               <div class="min-w-0 flex-1">
                 <p class="font-bold text-sm text-ink truncate"><?= htmlspecialchars($item['name']) ?></p>
-                <p id="stock-label-<?= (int)$item['id'] ?>" class="text-xs font-bold mt-0.5 <?= $isAvail ? 'text-pine' : 'text-danger' ?>">
+                <p id="stock-label-<?= (int)$item['id'] ?>" class="text-xs font-bold mt-0.5 <?= $isAvail ? 'text-pine' : 'text-red-600' ?>">
                   <?= $isAvail ? '● In stock' : '○ Sold out' ?>
                 </p>
               </div>
